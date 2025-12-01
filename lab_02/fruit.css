@@ -1,0 +1,60 @@
+/* Визначаємо кольори, щоб легше було змінювати */
+:root {
+    --light-bg: #f5c7d2; /* Світлий фон */
+    --medium-bg: #c97282; /* Середній фон */
+    --dark-bg: #8b3e4a; /* Найтемніший фон */
+}
+
+/* 1. Світлий фон у всього списку */
+.fruit-list {
+    list-style-type: none; /* Прибираємо стандартну нумерацію, щоб зробити власну */
+    padding: 10px; /* Внутрішній відступ для світлого фону */
+    background-color: var(--light-bg);
+    max-width: 300px; /* Обмежуємо ширину для візуального ефекту, як на зображенні */
+    margin: 50px auto; /* Центруємо список на сторінці */
+    counter-reset: item; /* Ініціалізуємо лічильник для власної нумерації */
+}
+
+/* Стиль для елементів списку */
+.fruit-list li {
+    /* 2. Більш темний фон в кожного елемента списку */
+    background-color: var(--medium-bg);
+    margin-bottom: 10px; /* Зовнішній відступ між елементами */
+    padding: 10px 0; /* Внутрішній відступ (лише зверху та знизу) */
+    position: relative; /* Необхідно для позиціонування нумерації */
+}
+
+/* 4. Додаємо власну нумерацію */
+.fruit-list li::before {
+    counter-increment: item;
+    content: counter(item) "."; /* Виводимо номер і крапку */
+    
+    /* Стилі для нумерації: */
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px;
+    height: 100%;
+    /* Додаємо найменшу видиму частину найтемнішого фону до нумерації */
+    background-color: var(--dark-bg); 
+    color: white;
+    font-weight: bold;
+    display: flex; /* Для вертикального вирівнювання тексту */
+    align-items: center; /* Центруємо вертикально */
+}
+
+/* Стиль для тексту всередині <li> */
+.fruit-list li span {
+    /* 3. Найтемніший фон тільки під текстом */
+    display: inline-block; /* Щоб фон займав лише ширину тексту */
+    background-color: var(--dark-bg);
+    color: white;
+    font-weight: bold;
+    padding: 5px 10px; /* Внутрішній відступ навколо тексту */
+    margin-left: 50px; /* Зміщуємо текст вправо, щоб звільнити місце для нумерації */
+}
+
+/* Прибираємо margin-bottom для останнього елемента */
+.fruit-list li:last-child {
+    margin-bottom: 0;
+}
